@@ -1,5 +1,7 @@
 # PIANOVA Motion Studio — One-Hand Piano Video Creator (by Ali Baghbani)
 
+Live app: https://alibitcoin666-code.github.io/pianova-motion-studio/
+
 ONE HAND. ONE DREAM. A browser app that turns a MIDI exercise (plus optional footage, audio, SRT captions) into branded educational piano videos. Everything runs in the browser. No server, no API keys, no cost.
 
 ## Run
