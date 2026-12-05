@@ -1,0 +1,7 @@
+1
+00:00:00,200 --> 00:00:03,200
+Left hand in C position.
+
+2
+00:00:03,400 --> 00:00:06,500
+Five fingers, five notes: 5-4-3-2-1.
