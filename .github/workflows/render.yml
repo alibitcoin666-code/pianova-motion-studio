@@ -1,0 +1,27 @@
+name: Render video (cloud)
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Job file in jobs/ (template, format, overlay, MIDI, footage...)
+        default: jobs/example.json
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Install Chrome for Testing (has H.264 encoder)
+        run: |
+          out=$(npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/cft" | tail -1)
+          echo "CHROME=${out#* }" >> "$GITHUB_ENV"
+      - name: Render
+        run: node scripts/cloud-render.mjs "${{ github.event.inputs.job }}"
+      - name: Verify with ffprobe
+        run: for f in out/*.mp4 out/*.webm; do [ -f "$f" ] && ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of default=nw=1 "$f"; done || true
+      - uses: actions/upload-artifact@v4
+        with: { name: pianova-video, path: out/ }

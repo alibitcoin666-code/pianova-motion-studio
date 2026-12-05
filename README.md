@@ -22,3 +22,8 @@ Workflow: Select Template, Upload Video, Upload MIDI, Edit Lesson, Preview, Expo
 - Mascot is a guide; it is not a replacement for your real hands on the keys.
 
 See docs/ARCHITECTURE.md, docs/FREE_VS_PAID.md, docs/USER_MANUAL_FA.md (Persian), docs/COPYRIGHT_MONETIZATION.md, docs/TEST_REPORT.md.
+
+## Cloud version (no PC load)
+1. Web app: GitHub Pages deploys the app on every push (workflow "Deploy app to GitHub Pages").
+2. Cloud render: edit a file in `jobs/` (template, format, MIDI, footage), then Actions > "Render video (cloud)" > Run workflow. The MP4 appears as a downloadable artifact. It uses the same exporter as the browser, in Chrome on a GitHub runner. Free for public repos (usage limits apply; software rendering is slow, expect several minutes per 15 s of video).
+Local equivalent: `CHROME=/path/to/chrome npm run build && npm run render:cloud -- jobs/quiz-demo.json`.

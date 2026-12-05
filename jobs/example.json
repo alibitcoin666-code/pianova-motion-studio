@@ -1,0 +1,12 @@
+{
+  "template": "shorts",
+  "format": "vertical",
+  "overlay": false,
+  "quality": "standard",
+  "output": "pianova-demo.mp4",
+  "patch": {},
+  "midi": null,
+  "fingering": null,
+  "footage": null,
+  "audio": null
+}

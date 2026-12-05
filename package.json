@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "sample-midi": "node scripts/gen-sample-midi.mjs",
+    "render:cloud": "node scripts/cloud-render.mjs",
     "test:e2e": "node test/e2e.mjs"
   },
   "dependencies": {
