@@ -1,0 +1,1 @@
+{ "template": "shorts", "format": "vertical", "output": "pianova-footage.mp4", "useSample": true, "footage": "jobs/assets/test-footage.mp4", "includeAudio": true }

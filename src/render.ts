@@ -251,9 +251,9 @@ function drawLesson(c: CanvasRenderingContext2D, p: Project, b: Brand, W: number
   const mt = (t - (tl.intro + tl.lead + p.offset)) * p.tempo; const ci = currentIdx(p, mt); const cur = ci >= 0 ? p.notes[ci] : undefined;
   const left = p.hand === 'LEFT HAND'; const order = left ? [5, 4, 3, 2, 1] : [1, 2, 3, 4, 5]; const fy = py + ph - 120;
   txt(c, 'FINGERING', px + 36, fy - 36, { size: 18, w: 800, color: b.gold, ls: 4 });
-  order.forEach((f, i) => { const cx = px + 36 + 40 + i * 84, on = cur?.finger === f; c.save(); c.beginPath(); c.arc(cx, fy + 20, 32, 0, 7); c.fillStyle = on ? b.gold : 'rgba(243,238,227,0.08)'; c.shadowColor = on ? b.gold : 'transparent'; c.shadowBlur = on ? 26 : 0; c.fill(); c.restore();
-    txt(c, String(f), cx, fy + 32, { size: 30, w: 800, color: on ? b.bg : b.ivory, align: 'center', alpha: on ? 1 : 0.7 }); });
-  if (cur) txt(c, `${noteName(cur.midi)}${cur.finger ? '  ·  finger ' + cur.finger : ''}`, px + pw - 36, fy + 32, { size: 34, w: 800, color: b.gold, align: 'right' });
+  order.forEach((f, i) => { const cx = px + 36 + 30 + i * 64, on = cur?.finger === f; c.save(); c.beginPath(); c.arc(cx, fy + 20, 26, 0, 7); c.fillStyle = on ? b.gold : 'rgba(243,238,227,0.08)'; c.shadowColor = on ? b.gold : 'transparent'; c.shadowBlur = on ? 26 : 0; c.fill(); c.restore();
+    txt(c, String(f), cx, fy + 30, { size: 26, w: 800, color: on ? b.bg : b.ivory, align: 'center', alpha: on ? 1 : 0.7 }); });
+  if (cur) txt(c, `${noteName(cur.midi)}${cur.finger ? '  ·  finger ' + cur.finger : ''}`, px + pw - 36, fy + 32, { size: 28, w: 800, color: b.gold, align: 'right' });
   else txt(c, p.hand, px + pw - 36, fy + 32, { size: 22, w: 800, color: b.ivory, align: 'right', ls: 3, alpha: 0.6 });
   const k = kbGeo(p, 60, 890, W - 120, 140);
   visualizer(c, p, b, t, tl, k, 650, { fallH: 190, showNames: p.showNames, showFingers: p.showFingers, secWindow: 2.4 });
