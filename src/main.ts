@@ -9,7 +9,8 @@ import { exportVideo, capabilities, ExportResult } from './export';
 
 const BASE = import.meta.env.BASE_URL;
 let P: Project = demoProject();
-let B: Brand = { ...defaultBrand, ...(JSON.parse(localStorage.getItem('pianova.brand') || '{}')) };
+const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } } };
+let B: Brand = { ...defaultBrand, ...(() => { try { return JSON.parse(store.get('pianova.brand') || '{}'); } catch { return {}; } })() };
 let parsed: ParsedMidi | null = null;
 let view = 'dashboard'; let step = 0; const results: ExportResult[] = []; let caps: any = null;
 const T = { t: 0, playing: false, last: 0 };
@@ -199,7 +200,7 @@ function viewMascot() {
 }
 function viewBrand() {
   const col = (k: 'bg' | 'charcoal' | 'gold' | 'ivory' | 'orange', l: string) => h('div', {}, h('label', {}, l), h('div', { class: 'row' }, h('input', { type: 'color', value: B[k], oninput: (e: any) => { B[k] = e.target.value; save(); } }), h('span', { class: 'mono', style: 'text-align:left' }, B[k])));
-  const save = () => localStorage.setItem('pianova.brand', JSON.stringify(B));
+  const save = () => store.set('pianova.brand', JSON.stringify(B));
   return h('div', {}, h('h1', {}, 'Brand Settings'), h('p', { class: 'sub' }, 'Saved in this browser. Typeface: Manrope (SIL Open Font License).'), h('div', { class: 'grid g2' }, h('div', { class: 'card' }, h('h3', {}, 'Identity'), field('Brand', text(B.name, (s) => { B.name = s; save(); })), field('Creator', text(B.creator, (s) => { B.creator = s; save(); })), field('Tagline', text(B.tagline, (s) => { B.tagline = s; save(); })), field('Promise', text(B.promise, (s) => { B.promise = s; save(); })),
     h('div', { style: 'margin-top:14px' }, upload('Upload SVG / PNG logo', '.svg,.png,image/svg+xml,image/png', async (f) => { setLogo(await loadImage(URL.createObjectURL(f))); render(); }, 'Replaces the PIANOVA wordmark icon'))),
     h('div', { class: 'card' }, h('h3', {}, 'Palette'), h('div', { class: 'grid g2' }, col('bg', 'Midnight Black'), col('charcoal', 'Charcoal'), col('gold', 'Premium Gold'), col('ivory', 'Ivory'), col('orange', 'Deep Orange')), h('button', { class: 'btn ghost sm', style: 'margin-top:14px', onclick: () => { B = { ...defaultBrand }; save(); render(); } }, 'Reset to PIANOVA defaults'))));
