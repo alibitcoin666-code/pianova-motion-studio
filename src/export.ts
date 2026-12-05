@@ -1,4 +1,4 @@
-import { Output, Mp4OutputFormat, WebMOutputFormat, BufferTarget, CanvasSource, AudioBufferSource, getFirstEncodableVideoCodec, Input, BlobSource, ALL_FORMATS } from 'mediabunny';
+import { Output, Mp4OutputFormat, WebMOutputFormat, BufferTarget, CanvasSource, AudioBufferSource, getFirstEncodableVideoCodec, getFirstEncodableAudioCodec, Input, BlobSource, ALL_FORMATS } from 'mediabunny';
 import type { Project, Brand } from './types';
 import { draw, sizeFor, timeline, footageTime, FPS } from './render';
 
@@ -43,7 +43,7 @@ export async function exportVideo(p: Project, b: Brand, o: ExportOpts): Promise<
   let as: AudioBufferSource | null = null; let abuf: AudioBuffer | null = null;
   if (o.includeAudio && !o.overlay && (p.audio || p.footage)) {
     o.onProgress(0, 'Preparing audio…'); abuf = await buildAudio(p, tl.total);
-    if (abuf) { if (!caps.aac) note += ' AAC audio encoding unavailable: exported without audio.'; else { as = new AudioBufferSource({ codec: 'aac', bitrate: 192e3 }); out.addAudioTrack(as); } }
+    if (abuf) { let ac: string | null = null; try { ac = await getFirstEncodableAudioCodec(['aac', 'opus'], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192e3 }); } catch { /* */ } if (!ac) note += ' No audio encoder available in this browser: exported without audio.'; else { if (ac !== 'aac') note += ' AAC is not available here, so the audio uses Opus (valid in MP4; YouTube accepts it).'; as = new AudioBufferSource({ codec: ac as any, bitrate: 192e3 }); out.addAudioTrack(as); } }
     else note += ' Audio could not be decoded from the uploaded file; exported without audio (use WAV or MP3).';
   }
   await out.start(); if (as && abuf) await as.add(abuf);
