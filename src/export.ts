@@ -43,7 +43,7 @@ export async function exportVideo(p: Project, b: Brand, o: ExportOpts): Promise<
   let as: AudioBufferSource | null = null; let abuf: AudioBuffer | null = null;
   if (o.includeAudio && !o.overlay && (p.audio || p.footage)) {
     o.onProgress(0, 'Preparing audio…'); abuf = await buildAudio(p, tl.total);
-    if (abuf) { let ac: string | null = null; try { ac = await getFirstEncodableAudioCodec(['aac', 'opus'], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192e3 }); } catch { /* */ } if (!ac) note += ' No audio encoder available in this browser: exported without audio.'; else { if (ac !== 'aac') note += ' AAC is not available here, so the audio uses Opus (valid in MP4; YouTube accepts it).'; as = new AudioBufferSource({ codec: ac as any, bitrate: 192e3 }); out.addAudioTrack(as); } }
+    if (abuf) { let ac: string | null = null; try { ac = await getFirstEncodableAudioCodec(['aac', 'opus'], { numberOfChannels: 2, sampleRate: 48000, bitrate: 192e3 }); } catch { /* */ } if (!ac) note += ' No audio encoder available in this browser: exported without audio.'; else { if (ac !== 'aac') note += ' AAC is not available here, so the audio uses Opus (valid in MP4, but not every editor or uploader accepts it; if needed convert with: ffmpeg -i in.mp4 -c:v copy -c:a aac out.mp4).'; as = new AudioBufferSource({ codec: ac as any, bitrate: 192e3 }); out.addAudioTrack(as); } }
     else note += ' Audio could not be decoded from the uploaded file; exported without audio (use WAV or MP3).';
   }
   await out.start(); if (as && abuf) await as.add(abuf);
